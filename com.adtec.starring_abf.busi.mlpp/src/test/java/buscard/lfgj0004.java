@@ -1,0 +1,86 @@
+package buscard;
+
+import sit_test.TestPubUtil;
+
+/**
+ * 下发圈存指令
+ */
+public class lfgj0004 {
+    public static void main(String[] args) throws Exception {
+        String req1str16="                ";//通用DTA的报文MAC值 16位(目前为空)
+        String req2str20="0302023061367718054 ";//报文编号 19真值 + 1位预留空格
+        String req3str8="lfgj0004";//通用DTA的服务名 8位
+        String req4str6="000060";//超时时间 6位
+        String req5str12="            ";//终端号 12位(目前为空)
+        String req6str3="008";//发送渠道编号 3位
+        String req7str3="008";//渠道号 3位
+        String req8str3="800";//申请渠道号 3位
+        String req9str1=" ";//核对密码标志 1位(目前为空)
+        String req10str44="                                            ";//保留键 44位
+        String reqStrsvc=req1str16 + req2str20 + req3str8 + req4str6 + req5str12 + req6str3 + req7str3 + req8str3 + req9str1 + req10str44;
+        String reqStrXml="<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "<root>"
+                + "<object name=\"input\">"
+                + "<field name=\"app_id\" value=\"0650027000000018\"/>"
+                + "<field name=\"tran_amt\" value=\"109.00\"/>"
+                + "<field name=\"data1\" value=\"805000020B010001388010000000000110\"/>"
+                + "<field name=\"data2\" value=\"00000000000001003C7A8253AC39C4BE\"/>"
+                + "<field name=\"acct\" value=\"6230730031509061\"/>"
+                + "<field name=\"pwd\" value=\"A0439D34F41DD08976B1E285C5C6AAC8\"/>"
+                + "<field name=\"oth_sys\" value=\"LFGJ\"/>"
+
+                + "</object>"
+                + "<object name=\"sys\">"
+                + "<field name=\"prcscd\" value=\"lfgj0004\"/>" //服务代码
+                + "<field name=\"debug\" value=\"\"/>"  //调试标志
+                + "<field name=\"timeout\" value=\"60\"/>"  //timeout
+                + "</object>"
+                + "<object name=\"comm_req\">"
+                + "<field name=\"huihuaid\" value=\"\"/>"  //会话ID
+                + "<field name=\"qudaohao\" value=\"008\"/>"   //渠道号
+                + "<field name=\"farendma\" value=\"9999\"/>"  //法人代码
+                + "<field name=\"jiaoyirq\" value=\"20240619\"/>" //交易日期
+                + "<field name=\"jiaoyijg\" value=\"601101\"/>"  //交易机构
+                + "<field name=\"jiaoyigy\" value=\"AT1083\"/>"  //柜员号
+                + "<field name=\"jiaoyima\" value=\"1650\"/>"  //服务代码
+                + "<field name=\"waibclma\" value=\"\"/>"   //第三方交易码
+                + "<field name=\"waibjymc\" value=\"\"/>"  //第三方交易名称
+                + "<field name=\"waiblius\" value=\"" + TestPubUtil.getWaiblius(req7str3, "wych")+ "\"/>"  //第三方流水
+                + "<field name=\"waibriqi\" value=\"20240619\"/>"  //第三方日期
+                + "<field name=\"jiaoyilx\" value=\"1\"/>"   //交易类型
+                + "<field name=\"ipdizhii\" value=\"\"/>"  //IP
+                + "<field name=\"zhongdhm\" value=\"00AT1003\"/>"   //终端号
+                + "<field name=\"querenbz\" value=\"\"/>"   //确认标志
+                + "<field name=\"yanyinjg\" value=\"\"/>"   //验印结果
+                + "<field name=\"sfzhecjg\" value=\"\"/>"   //身份证核查结果
+                + "<field name=\"ercdxinx\" value=\"\"/>"   //二磁道信息
+                + "<field name=\"sacdxinx\" value=\"\"/>"   //三磁道信息
+                + "<field name=\"f55yxinx\" value=\"\"/>"   //IC卡数据
+                + "<field name=\"f55yzrxx\" value=\"\"/>"   //F55域(转入)信息
+                + "<field name=\"iccdsybs\" value=\"\"/>"   //IC卡使用标识
+                + "<field name=\"zhaiyodm\" value=\"\"/>"   //摘要代码
+                + "<field name=\"zhaiyoms\" value=\"\"/>"   //摘要描述
+                + "<field name=\"shoqlius\" value=\"\"/>"   //授权流水
+                + "<field name=\"shoqguiy\" value=\"\"/>"   //授权柜员
+                + "<field name=\"shoqjigo\" value=\"\"/>"   //授权密码
+                + "<field name=\"kaxulieh\" value=\"\"/>"   //卡序列编号
+                + "<field name=\"youwkabz\" value=\"\"/>"   //有无卡标志
+                + "<array name=\"jiamixxlst\" length=\"1\">"//加密信息列表
+                + "<object name=\"\">"
+                + "<field name=\"jiamizdm\" value=\"kehuzhao\"/>" //加密字段名
+                + "<field name=\"mimazidm\" value=\"王云成\"/>"  //密码字段名
+                + "</object>"
+                + "</array>"
+                + "</object>"
+                + "</root>";
+//		System.out.println(reqStrXml.length());
+        int reqStrLen = reqStrXml.length()+reqStrsvc.length() +TestPubUtil.matchesNum(reqStrXml)*2;
+        String reqStrLenStr=new String().format("%08d", reqStrLen);
+//		System.out.println("reqStrLenStr:" + reqStrLenStr);
+//		String reqStr="00001673                0302023061367718054 lppqry0160                030030800                                             <?xml version=\"1.0\" encoding=\"UTF-8\"?><root><object name=\"input\"><field name=\"mert_tp\" value=\"1\"/><field name=\"mert_no\" value=\"0100040001\"/><field name=\"pay_no\" value=\"111111\"/><field name=\"month\" value=\"000000\"/></object><object name=\"sys\"><field name=\"prcscd\" value=\"1650\"/><field name=\"debug\" value=\"\"/><field name=\"timeout\" value=\"60\"/></object><object name=\"comm_req\"><field name=\"huihuaid\" value=\"\"/><field name=\"qudaohao\" value=\"030\"/><field name=\"farendma\" value=\"9999\"/><field name=\"jiaoyirq\" value=\"20230613\"/><field name=\"jiaoyijg\" value=\"688002\"/><field name=\"jiaoyigy\" value=\"QJ0024\"/><field name=\"jiaoyima\" value=\"1650\"/><field name=\"waibclma\" value=\"\"/><field name=\"waibjymc\" value=\"\"/><field name=\"waiblius\" value=\"02720230613067718055\"/><field name=\"waibriqi\" value=\"20230613\"/><field name=\"jiaoyilx\" value=\"1\"/><field name=\"ipdizhii\" value=\"\"/><field name=\"zhongdhm\" value=\"\"/><field name=\"querenbz\" value=\"\"/><field name=\"yanyinjg\" value=\"\"/><field name=\"sfzhecjg\" value=\"\"/><field name=\"ercdxinx\" value=\"\"/><field name=\"sacdxinx\" value=\"\"/><field name=\"f55yxinx\" value=\"\"/><field name=\"f55yzrxx\" value=\"\"/><field name=\"iccdsybs\" value=\"\"/><field name=\"zhaiyodm\" value=\"\"/><field name=\"zhaiyoms\" value=\"\"/><field name=\"shoqlius\" value=\"\"/><field name=\"shoqguiy\" value=\"\"/><field name=\"shoqjigo\" value=\"\"/><field name=\"kaxulieh\" value=\"\"/><field name=\"youwkabz\" value=\"\"/><array name=\"jiamixxlst\" length=\"1\"><object name=\"\"><field name=\"jiamizdm\" value=\"kehuzhao\"/><field name=\"mimazidm\" value=\"jiaoymma\"/></object></array></object></root>";
+        String reqStr = reqStrLenStr + reqStrsvc + reqStrXml;
+        TestPubUtil.SocketToMlppDev(reqStr,"SIT");
+
+    }
+
+}

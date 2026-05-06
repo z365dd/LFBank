@@ -1,0 +1,43 @@
+package com.adtec.starring_abf.busi.gpm.pub.svc.dto;
+
+import com.adtec.starring.respool.PoolOperate;
+import com.adtec.starring.struct.dta.DtaInfo;
+import com.adtec.starring.struct.svclogic.SvcLogic;
+import com.adtec.starring_pubfunc.util.ElemUtil;
+
+public class GpmQryDelBookResDTO {
+	
+	private	String	respSeq;
+	private	String	respDate;
+	private	String	respTime;
+	
+    public void toDataPool() {
+        // 赋值返回报文
+        DtaInfo dtaInfo = DtaInfo.getInstance();
+        SvcLogic svcLogic = (SvcLogic)PoolOperate.getResData(dtaInfo.getDrqInfo().getdDtaName(),
+                                PoolOperate.LOGIC,
+                                dtaInfo.getSvcName());
+        String outElemName = svcLogic.getOutElemName();
+        ElemUtil.put(outElemName+"[0].RESP_SEQ", this.getRespSeq()); //响应流水号
+        ElemUtil.put(outElemName+"[0].RESP_DATE", this.getRespDate()); //响应日期
+        ElemUtil.put(outElemName+"[0].RESP_TIME", this.getRespTime());  //响应时间
+    }
+	public String getRespSeq() {
+		return respSeq;
+	}
+	public void setRespSeq(String respSeq) {
+		this.respSeq = respSeq;
+	}
+	public String getRespDate() {
+		return respDate;
+	}
+	public void setRespDate(String respDate) {
+		this.respDate = respDate;
+	}
+	public String getRespTime() {
+		return respTime;
+	}
+	public void setRespTime(String respTime) {
+		this.respTime = respTime;
+	}
+}

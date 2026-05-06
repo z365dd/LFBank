@@ -1,0 +1,25 @@
+package com.adtec.starring_abf.busi.mlpp.dto.out.ocp;
+
+import com.adtec.starring.datapool.CompSDO;
+import com.adtec.starring_pubfunc.util.ElemUtil;
+
+public class OcpLppTrdPayRevsResDTO {
+
+	private String msgClob;// 报文CLOB
+
+	public void toDto() {
+		CompSDO body = ElemUtil.getRootSDO("OCPLPPTRDPAYREVS_RES");
+
+		msgClob = (String) body.getValue("MSG_CLOB");
+
+	}
+
+	public String getMsgClob() {
+		return msgClob;
+	}
+
+	public void setMsgClob(String msgClob) {
+		this.msgClob = msgClob;
+	}
+
+}
